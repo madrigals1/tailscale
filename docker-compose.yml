@@ -6,7 +6,7 @@ services:
     env_file:
       - .env
     volumes:
-      - ./tailscale-state:/var/lib/tailscale
+      - ./tailscale-state:${TS_STATE_DIR}
       - /dev/net/tun:/dev/net/tun
     cap_add:
       - NET_ADMIN
