@@ -1,0 +1,15 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:v1.102.2
+    container_name: tailscale
+    hostname: vultr-vps-node
+    network_mode: host # Attaches directly to the host network
+    env_file:
+      - .env
+    volumes:
+      - ./tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: unless-stopped
